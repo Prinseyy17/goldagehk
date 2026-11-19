@@ -1,0 +1,37 @@
+GOLDAGE HK WEBSITE - START HERE
+================================
+
+1. VIEW THE SITE ON YOUR COMPUTER
+   Unzip everything into one folder (keep the folders as they are), then
+   double-click index.html. It opens in your web browser and works offline:
+   the full catalogue with all photos, product details, search, shortlist and
+   compare, menus and the Traditional Chinese toggle.
+
+   Forms (RFQ basket, batch order, project request, buyer registration) run in
+   demo mode on your computer: entries are kept in your browser only and
+   nothing is sent anywhere.
+
+   The Traditional Chinese toggle uses the translations saved in the package.
+   Once the site is live with a translation key (SETUP-BACKEND.md, Step 3b),
+   any new or edited English text is translated automatically as well.
+
+2. WHAT IS IN THIS PACKAGE
+   index.html and other .html  The website pages
+   images/                     Every photo, logo and graphic the site uses
+   _extra-assets/              Earlier logo and favicon files the current site
+                               no longer uses, kept for reference
+   *.css, *.js                 Styles and scripts
+   netlify/, supabase/         Server code and database set-up for online forms
+                               and automatic Chinese translation
+   SETUP-BACKEND.md            Step-by-step guide to switch on online forms
+                               and automatic Chinese translation
+   .env.example                List of the settings used in that guide
+   netlify.toml, _headers      Hosting settings for Netlify
+
+3. PUBLISH IT
+   Quick online preview: drag this whole folder onto https://app.netlify.com/drop
+   Everything displays; the forms stay in demo mode.
+
+   Full launch with working forms: follow SETUP-BACKEND.md. Forms start sending
+   to GoldAge automatically once the accounts and settings described there are
+   in place. No code changes are needed.

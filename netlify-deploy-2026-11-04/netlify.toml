@@ -1,0 +1,57 @@
+[build]
+  publish = "."
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Server code for online submissions (RFQs, batch orders, project requests, buyer registration).
+# Functions only deploy from Git or the Netlify CLI — drag-and-drop deploys skip them and the
+# site simply stays in demo mode. See SETUP-BACKEND.md.
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# The site is published from this folder, so keep server source, the database schema and
+# setup notes from being downloadable.
+[[redirects]]
+  from = "/netlify/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/supabase/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/SETUP-BACKEND.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/.env.example"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/netlify.toml"
+  to = "/404.html"
+  status = 404
+  force = true
+
+# Handoff files that travel with the package but aren't part of the public site.
+[[redirects]]
+  from = "/START-HERE.txt"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/_extra-assets/*"
+  to = "/404.html"
+  status = 404
+  force = true
