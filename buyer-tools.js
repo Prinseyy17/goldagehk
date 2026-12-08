@@ -80,10 +80,16 @@ function initBuyerTools(api) {
     'Your shortlist is empty.': '你的收藏清單是空的。', 'Tap the heart on any design to save it here, then compare designs side by side.': '點擊任何設計上的心形圖示即可儲存，並並排比較設計。',
     'Browse designs →': '瀏覽設計 →', 'View': '查看', 'Remove': '移除', 'Design': '設計', 'Reference': '編號', 'Category': '類別', 'Appearance': '外觀', 'Theme': '主題',
     'Metal (as produced)': '金屬（生產記錄）', 'Gold weight': '金重', 'Diamond weight': '鑽石重量', 'Colorstone weight': '彩寶重量', 'Reference size': '參考尺寸',
-    'Indicative price · 18K': '參考價格 · 18K', 'Minimum order': '最低訂量', 'Lead time': '交貨期', 'Photo': '相片', 'None': '沒有', 'Request a quotation': '索取報價',
+    'Indicative price · 18K': '參考價格 · 18K', 'Minimum order': '最低訂量', 'Lead time': '交貨期', 'Photo': '相片', 'None': '沒有', 'No minimum': '不設最低訂量', 'Request a quotation': '索取報價',
     'Added to shortlist': '已加入收藏清單', 'Removed from shortlist': '已從收藏清單移除', 'Shortlist link copied ✓': '已複製清單連結 ✓', 'Shortlist cleared.': '清單已清除。',
     'Search designs': '搜尋設計', 'Open shortlist': '開啟收藏清單', 'Open RFQ basket': '開啟詢價清單', 'Close search': '關閉搜尋', 'Shortlist view': '清單檢視',
-    'Copy this link:': '請複製此連結：', 'designs': '款設計', 'design': '款設計', 'Shortlist is full (30 designs). Remove one to add another.': '收藏清單已滿（30 款）。請先移除一款。'
+    'Copy this link:': '請複製此連結：', 'designs': '款設計', 'design': '款設計', 'Shortlist is full (30 designs). Remove one to add another.': '收藏清單已滿（30 款）。請先移除一款。',
+    'Share as catalogue': '以目錄形式分享',
+    'A page with just these designs, to send to a buyer. Anyone with the link can open it.': '一個只列出這些設計的頁面，可傳送給買家。任何持有連結的人均可開啟。',
+    'Catalogue title': '目錄標題', 'Prepared for': '專為', '(optional)': '（選填）',
+    'e.g. Bridal rings, spring 2027': '例如：2027 年春季婚戒', 'e.g. company name': '例如：公司名稱',
+    'Show indicative prices': '顯示參考價格', 'Copy catalogue link': '複製目錄連結', 'Preview ↗': '預覽 ↗',
+    'Catalogue link copied ✓': '已複製目錄連結 ✓'
   });
 
   /* ------------------------------------------------------------------ toast */
@@ -517,8 +523,19 @@ function initBuyerTools(api) {
     </div>
     <div class="ga-shortlist-body" data-shortlist-body></div>
     <footer class="ga-shortlist-actions" data-shortlist-actions>
+      <form class="ga-catalogue-maker" id="ga-catalogue-maker" data-catalogue-maker hidden>
+        <p class="ga-catalogue-maker-intro"><strong>Share as catalogue</strong><span>A page with just these designs, to send to a buyer. Anyone with the link can open it.</span></p>
+        <label><span>Catalogue title <small>(optional)</small></span><input type="text" name="title" maxlength="80" autocomplete="off" placeholder="e.g. Bridal rings, spring 2027"></label>
+        <label><span>Prepared for <small>(optional)</small></span><input type="text" name="for" maxlength="80" autocomplete="off" placeholder="e.g. company name"></label>
+        <label class="ga-catalogue-maker-check"><input type="checkbox" name="prices" checked> <span>Show indicative prices</span></label>
+        <div class="ga-catalogue-maker-actions">
+          <button type="submit" class="primary-button">Copy catalogue link</button>
+          <a class="secondary-button" data-catalogue-preview href="#" target="_blank" rel="noopener">Preview ↗</a>
+        </div>
+      </form>
       <button type="button" class="primary-button" data-shortlist-rfq>Add all to RFQ basket →</button>
       <button type="button" class="secondary-button" data-shortlist-copy>Copy shortlist link</button>
+      <button type="button" class="secondary-button" data-shortlist-catalogue aria-expanded="false" aria-controls="ga-catalogue-maker">Share as catalogue</button>
       <button type="button" class="secondary-button" data-shortlist-csv>Download CSV</button>
       <button type="button" class="ga-text-button" data-shortlist-clear>Clear shortlist</button>
       <output aria-live="polite" class="ga-shortlist-status" data-shortlist-status></output>
@@ -543,8 +560,9 @@ function initBuyerTools(api) {
     ['Diamond weight', (p) => (p.pricingSpec ? `${p.pricingSpec.diamondCt.toFixed(2)} ct` : '—')],
     ['Colorstone weight', (p) => (p.pricingSpec?.colorstoneCt ? `${p.pricingSpec.colorstoneCt.toFixed(2)} ct` : '—')],
     ['Reference size', (p) => p.referenceSize || '—'],
+    ['Diamond setting', (p) => p.setting || '—'],
     ['Indicative price · 18K', (p) => api.priceLabel(p)],
-    ['Minimum order', (p) => (Number.isInteger(p.moq) && p.moq > 0 ? `${p.moq} ${p.moqUnit || 'pieces'}` : 'None')],
+    ['Minimum order', (p) => (Number.isInteger(p.moq) && p.moq > 0 ? `${p.moq} ${p.moqUnit || 'pieces'}` : 'No minimum')],
     ['Lead time', (p) => p.leadTime || '—']
   ];
 
@@ -558,7 +576,9 @@ function initBuyerTools(api) {
     $('#ga-shortlist-title', shortlistDialog).textContent = shared ? 'Shared shortlist' : 'Your shortlist';
     $('[data-shared-banner]', shortlistDialog).hidden = !shared;
     $('[data-shortlist-clear]', shortlistDialog).hidden = shared || !items.length;
-    $$('[data-shortlist-rfq], [data-shortlist-copy], [data-shortlist-csv]', shortlistDialog).forEach((button) => { button.disabled = !items.length; });
+    $$('[data-shortlist-rfq], [data-shortlist-copy], [data-shortlist-csv], [data-shortlist-catalogue]', shortlistDialog).forEach((button) => { button.disabled = !items.length; });
+    if (!items.length) showCatalogueMaker(false);
+    else updateCataloguePreview();
     $$('[data-shortlist-view]', shortlistDialog).forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.shortlistView === shortlistView.mode)));
     shortlistDialog.classList.toggle('is-compare', shortlistView.mode === 'compare');
 
@@ -601,6 +621,34 @@ function initBuyerTools(api) {
     openModal(shortlistDialog);
   }
 
+  /* "Share as catalogue": a link to a page with just these designs (shared-catalogue.js). */
+  const catalogueMaker = $('[data-catalogue-maker]', shortlistDialog);
+  const clipText = (value) => String(value ?? '').replace(/\s+/g, ' ').trim().slice(0, 80);
+  function catalogueLink() {
+    const base = location.href.split(/[?#]/)[0];
+    const title = clipText(catalogueMaker.elements.title.value);
+    const preparedFor = clipText(catalogueMaker.elements.for.value);
+    let url = `${base}?catalogue=${activeSkus().join(',')}`;
+    if (title) url += `&title=${encodeURIComponent(title)}`;
+    if (preparedFor) url += `&for=${encodeURIComponent(preparedFor)}`;
+    if (!catalogueMaker.elements.prices.checked) url += '&prices=no';
+    return url;
+  }
+  function updateCataloguePreview() { $('[data-catalogue-preview]', catalogueMaker).href = catalogueLink(); }
+  function showCatalogueMaker(show) {
+    catalogueMaker.hidden = !show;
+    $('[data-shortlist-catalogue]', shortlistDialog).setAttribute('aria-expanded', String(show));
+    if (show) { updateCataloguePreview(); catalogueMaker.elements.title.focus(); }
+  }
+  catalogueMaker.addEventListener('input', updateCataloguePreview);
+  catalogueMaker.addEventListener('change', updateCataloguePreview);
+  catalogueMaker.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const url = catalogueLink();
+    if (await copyText(url)) setStatus('Catalogue link copied ✓');
+    else { const status = $('[data-shortlist-status]', shortlistDialog); status.textContent = `${api.translatedText('Copy this link:')} ${url}`; }
+  });
+
   function setStatus(message) {
     const status = $('[data-shortlist-status]', shortlistDialog);
     status.textContent = message;
@@ -608,11 +656,11 @@ function initBuyerTools(api) {
   }
 
   function downloadShortlistCsv(skus) {
-    const header = ['Reference', 'Design', 'Category', 'Appearance', 'Theme', 'Metal (as produced)', 'Gold weight (g)', 'Diamond weight (ct)', 'Colorstone weight (ct)', 'Reference size', 'Indicative price (18K, as photographed)', 'Link'];
+    const header = ['Reference', 'Design', 'Category', 'Appearance', 'Theme', 'Metal (as produced)', 'Gold weight (g)', 'Diamond weight (ct)', 'Colorstone weight (ct)', 'Reference size', 'Diamond setting', 'Indicative price (18K, as photographed)', 'Link'];
     const rows = skus.map(api.productBySku).filter(Boolean).map((p) => [
       p.sku, p.name, p.category, api.appearanceLabel(p), p.theme || '', p.metal || '',
       p.pricingSpec ? p.pricingSpec.weight.toFixed(2) : '', p.pricingSpec ? p.pricingSpec.diamondCt.toFixed(2) : '', p.pricingSpec?.colorstoneCt ? p.pricingSpec.colorstoneCt.toFixed(2) : '',
-      p.referenceSize || '', api.priceLabel(p), absoluteUrl(`#${p.sku}`)
+      p.referenceSize || '', p.setting || '', api.priceLabel(p), absoluteUrl(`#${p.sku}`)
     ]);
     const csv = [header, ...rows].map((row) => row.map((cell) => `"${String(cell).replaceAll('"', '""')}"`).join(',')).join('\r\n');
     const url = URL.createObjectURL(new Blob(['﻿', csv], { type: 'text/csv;charset=utf-8' }));
@@ -653,6 +701,7 @@ function initBuyerTools(api) {
       return;
     }
     if (t.closest('[data-shortlist-csv]')) { downloadShortlistCsv(activeSkus()); return; }
+    if (t.closest('[data-shortlist-catalogue]')) { showCatalogueMaker(catalogueMaker.hidden); return; }
     if (t.closest('[data-shortlist-clear]')) { setShortlist([]); setStatus('Shortlist cleared.'); }
   });
   shortlistDialog.addEventListener('change', (event) => {

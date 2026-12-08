@@ -40,6 +40,14 @@ if (requestedCategory && products.some((product) => product.category === request
 const I18N = window.GoldAgeI18n;
 let currentLanguage = I18N.language();
 const zhTranslations = I18N.dictionary;
+// Diamond-setting wording (the "setting" of a design: catalogue-data.js or the database column setting).
+I18N.add({
+  'Diamond setting': '鑲嵌方式', 'Halo': '光環', 'Pavé': '密鑲', 'Cluster': '簇鑲', 'Solitaire': '單鑽',
+  'Tennis line': '網球鏈排鑲', 'Claw, graduated line': '爪鑲，漸變排列', 'Pavé dome': '密鑲圓頂',
+  'Cluster with halo': '簇鑲配光環', 'Halo terminals': '兩端光環鑲', 'Tennis line, double row': '雙排網球鏈鑲',
+  'Claw': '爪鑲', 'Prong': '爪鑲', 'Bezel': '包鑲', 'Channel': '軌道鑲', 'Bar': '夾鑲', 'Invisible': '隱形鑲', 'Micro-pavé': '微密鑲',
+  'Full catalogue · print or PDF →': '完整目錄 · 列印或 PDF →', 'No minimum': '不設最低訂量'
+});
 function translatedText(english) { return I18N.t(english); }
 function setLocalizedText(element, english) { element.textContent = english; applyLanguage(element); }
 function applyLanguage(root = document) { I18N.apply(root); }
@@ -91,7 +99,7 @@ function isApproved() { return previewStorage.getItem('goldage-buyer-preview') =
 function productBySku(sku) { return products.find((product) => product.sku === sku); }
 function moqQuantity(product) { return Number.isInteger(product?.moq) && product.moq > 0 ? product.moq : 1; }
 function moqLabel(product) {
-  return Number.isInteger(product?.moq) && product.moq > 0 ? `${product.moq} ${product.moqUnit || 'pieces'}` : 'None';
+  return Number.isInteger(product?.moq) && product.moq > 0 ? `${product.moq} ${product.moqUnit || 'pieces'}` : 'No minimum';
 }
 
 function createQuoteLineId(sku) {
@@ -549,7 +557,7 @@ function showProduct(product) {
     <div class="product-detail-body">
     <section class="product-design-notes"><h3>Design details</h3><p>${product.designNotes.map(note=>`<span>${escapeHtml(note)}</span>`).join(' · ')}</p></section>
     ${pricingDetail}
-    <details class="product-disclosure verified-spec-disclosure"${detailOpen}><summary>Technical details <span aria-hidden="true">+</span></summary><dl class="verified-specs"><div><dt>Category</dt><dd>${product.category}</dd></div>${product.sourceJob ? `<div><dt>Manufacturing job</dt><dd>${escapeHtml(product.sourceJob)}</dd></div>` : ''}<div><dt>Visible finish</dt><dd>${product.finish}</dd></div>${product.stone !== 'Not specified' ? `<div><dt>Accent appearance</dt><dd>${escapeHtml(product.stone)}</dd></div>` : ''}<div><dt>Metal purity</dt><dd>${product.sourceJob ? escapeHtml(product.metal) : 'To be confirmed'}</dd></div>${product.sourceJob && product.stone !== 'Not specified' ? `<div><dt>Stone identity</dt><dd>${escapeHtml(product.stone)}</dd></div>` : ''}<div><dt>Stone origin</dt><dd>To be confirmed</dd></div><div><dt>Stone weight</dt><dd>${product.sourceJob ? escapeHtml(product.diamondWeight) : 'To be confirmed'}</dd></div>${product.referenceSize ? `<div><dt>Reference size</dt><dd>${escapeHtml(product.referenceSize)}</dd></div>` : ''}<div><dt>Minimum order</dt><dd>${moqLabel(product)}</dd></div><div><dt>Delivery timing</dt><dd>To be confirmed</dd></div></dl><p class="catalogue-disclosure">${product.sourceJob ? `Manufacturing job ${escapeHtml(product.sourceJob)} values are transcribed from the supplied image caption. Stone origin, availability, final specification and price require quotation confirmation.` : 'Names and descriptions describe the visible design. Metal purity, stone identity, weights and availability require confirmation.'}</p></details>
+    <details class="product-disclosure verified-spec-disclosure"${detailOpen}><summary>Technical details <span aria-hidden="true">+</span></summary><dl class="verified-specs"><div><dt>Category</dt><dd>${product.category}</dd></div>${product.sourceJob ? `<div><dt>Manufacturing job</dt><dd>${escapeHtml(product.sourceJob)}</dd></div>` : ''}<div><dt>Visible finish</dt><dd>${product.finish}</dd></div>${product.stone !== 'Not specified' ? `<div><dt>Accent appearance</dt><dd>${escapeHtml(product.stone)}</dd></div>` : ''}<div><dt>Metal purity</dt><dd>${product.sourceJob ? escapeHtml(product.metal) : 'To be confirmed'}</dd></div>${product.sourceJob && product.stone !== 'Not specified' ? `<div><dt>Stone identity</dt><dd>${escapeHtml(product.stone)}</dd></div>` : ''}<div><dt>Stone origin</dt><dd>To be confirmed</dd></div><div><dt>Stone weight</dt><dd>${product.sourceJob ? escapeHtml(product.diamondWeight) : 'To be confirmed'}</dd></div>${product.setting ? `<div><dt>Diamond setting</dt><dd>${escapeHtml(product.setting)}</dd></div>` : ''}${product.referenceSize ? `<div><dt>Reference size</dt><dd>${escapeHtml(product.referenceSize)}</dd></div>` : ''}<div><dt>Minimum order</dt><dd>${moqLabel(product)}</dd></div><div><dt>Delivery timing</dt><dd>To be confirmed</dd></div></dl><p class="catalogue-disclosure">${product.sourceJob ? `Manufacturing job ${escapeHtml(product.sourceJob)} values are transcribed from the supplied image caption. Stone origin, availability, final specification and price require quotation confirmation.` : 'Names and descriptions describe the visible design. Metal purity, stone identity, weights and availability require confirmation.'}</p></details>
     ${productConfigurator(product)}
     <section class="product-recommendations"><div><h3>More from the collection</h3></div><div>${recommendations.map(item=>`<button type="button" data-related-sku="${item.sku}"><img src="${item.image}" alt="${escapeHtml(item.alt)}" loading="lazy" decoding="async"><strong>${item.name}</strong></button>`).join('')}</div></section>
     </div></div><div class="product-mobile-action-bar"><button type="button" data-jump-configurator>Configure RFQ</button><button type="button" data-product-close>Close</button></div>`;
@@ -894,7 +902,7 @@ document.querySelectorAll('[data-open-dashboard]').forEach((button) => button.ad
 document.querySelectorAll('[data-scroll-gallery]').forEach((button) => button.addEventListener('click', () => { closeDialog(button.closest('dialog')); document.querySelector('#gallery').scrollIntoView({ behavior: 'smooth' }); }));
 
 function downloadLineSheet() {
-  const rows = [['Catalogue reference','Product','Category','Description','Visible finish (appearance only)','Accent appearance','Metal purity','Stone identity','Stone origin','Stone weight','MOQ','Delivery timing','Indicative price','Source photograph'], ...products.map(p=>[p.sku,p.name,p.category,p.description,p.finish,p.stone,'To be confirmed','To be confirmed','To be confirmed','To be confirmed','None','To be confirmed',indicativePriceText(p)+' (18K, as photographed, per piece)',p.photo])];
+  const rows = [['Catalogue reference','Product','Category','Description','Visible finish (appearance only)','Accent appearance','Metal purity','Stone identity','Stone origin','Stone weight','MOQ','Delivery timing','Indicative price','Source photograph'], ...products.map(p=>[p.sku,p.name,p.category,p.description,p.finish,p.stone,'To be confirmed','To be confirmed','To be confirmed','To be confirmed','No minimum','To be confirmed',indicativePriceText(p)+' (18K, as photographed, per piece)',p.photo])];
   const csv=rows.map(row=>row.map(cell=>`"${String(cell).replaceAll('"','""')}"`).join(',')).join('\r\n');
   const url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));
   const link=Object.assign(document.createElement('a'),{href:url,download:'GoldAgeHK-Line-Sheet.csv'});document.body.append(link);link.click();setTimeout(()=>{link.remove();URL.revokeObjectURL(url);},1000);

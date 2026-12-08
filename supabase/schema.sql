@@ -154,12 +154,14 @@ create table if not exists public.products (
   name_zh               text,                               -- optional Traditional Chinese; otherwise translated automatically
   short_description_zh  text,
   description_zh        text,
+  setting               text,                               -- diamond setting, e.g. Halo, Pavé, Claw, Tennis line (leave empty if not known)
   has_3d                boolean not null default false,     -- tick when its 3D model is in GoldAge's iJewel folder, tagged with the SKU (SETUP-BACKEND.md)
   created_at            timestamptz not null default now(),
   updated_at            timestamptz not null default now()
 );
 -- Databases created from an earlier version of this file: add the 3D view column.
 alter table public.products add column if not exists has_3d boolean not null default false;
+alter table public.products add column if not exists setting text;
 create index if not exists products_listing_idx on public.products (published, sort_order, sku);
 drop trigger if exists products_touch on public.products;
 create trigger products_touch before update on public.products for each row execute function public.touch_updated_at();
