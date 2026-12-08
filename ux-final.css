@@ -38,7 +38,7 @@ body.layout-v18 .header-actions .buyer-button:not([hidden]) {
   color: var(--turquoise-deep, #087c7b);
   background: #fff;
   font: inherit;
-  font-size: .7rem;
+  font-size: .75rem;
   font-weight: 800;
   letter-spacing: .03em;
   cursor: pointer;
@@ -85,7 +85,7 @@ body.catalogue-final .product-summary .product-description { margin-bottom: 16px
   border-radius: 3px;
   color: #fff;
   background: var(--turquoise-deep, #087c7b);
-  font-size: .74rem;
+  font-size: .75rem;
   font-weight: 850;
   letter-spacing: .06em;
   text-transform: uppercase;
@@ -141,7 +141,7 @@ body.catalogue-final .product-modal > .modal-close {
   color: #073f3e;
   background: rgba(255, 253, 248, .96);
   box-shadow: 0 8px 22px rgba(7, 63, 62, .12);
-  font-size: 26px;
+  font-size: 1.625rem;
   line-height: 1;
 }
 
@@ -164,7 +164,7 @@ body.catalogue-final .product-modal > .modal-close {
 }
 .manufacturing-section-nav a {
   color: #234946;
-  font-size: .69rem;
+  font-size: .75rem;
   font-weight: 850;
   letter-spacing: .06em;
   text-decoration: none;
@@ -211,7 +211,7 @@ body.catalogue-final .product-modal > .modal-close {
   color: #fff;
   background: #087c7b;
   box-shadow: 0 12px 30px rgba(7, 63, 62, .2);
-  font-size: .72rem;
+  font-size: .75rem;
   font-weight: 850;
   text-decoration: none;
   opacity: 0;
@@ -271,7 +271,7 @@ body.catalogue-final .product-modal > .modal-close {
     color: #234946;
     background: #fff;
     font: inherit;
-    font-size: .7rem;
+    font-size: .75rem;
     font-weight: 800;
     cursor: pointer;
   }

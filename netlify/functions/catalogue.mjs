@@ -20,7 +20,7 @@
 // Responses are cached briefly by Netlify's CDN, so edits in Supabase appear on the site within ~2 minutes.
 // Also returns ijewelFolder (the IJEWEL_FOLDER_ID setting), which switches on 3D views for products with has_3d ticked.
 import { json, env, backendStatus, supabaseFetch } from '../lib/core.mjs';
-import { COLUMNS, COLUMNS_WITHOUT_3D, toProduct, productTranslations, ijewelFolder } from '../lib/catalogue.mjs';
+import { COLUMNS, COLUMNS_WITHOUT_OPTIONAL, OPTIONAL_COLUMNS, toProduct, productTranslations, ijewelFolder } from '../lib/catalogue.mjs';
 
 const query = (columns) => supabaseFetch(`/rest/v1/products?select=${columns}&published=eq.true&order=sort_order.asc,sku.asc&limit=2000`, {
   headers: { Accept: 'application/json' }
@@ -33,10 +33,10 @@ export default async (req) => {
     let response = await query(COLUMNS);
     if (!response.ok) {
       const detail = await response.text();
-      // A database made from an earlier schema.sql has no has_3d column yet: load the catalogue without 3D views.
-      if (response.status === 400 && detail.includes('has_3d')) {
-        console.warn('[goldage] catalogue: products.has_3d is missing — run supabase/schema.sql again to enable 3D views');
-        response = await query(COLUMNS_WITHOUT_3D);
+      // A database made from an earlier schema.sql lacks a newer column (has_3d, setting): load the catalogue without them.
+      if (response.status === 400 && OPTIONAL_COLUMNS.some((column) => detail.includes(column))) {
+        console.warn('[goldage] catalogue: products.has_3d or products.setting is missing — run supabase/schema.sql again to add them');
+        response = await query(COLUMNS_WITHOUT_OPTIONAL);
       } else throw new Error(`products query failed (${response.status}): ${detail.slice(0, 200)}`);
     }
     if (!response.ok) throw new Error(`products query failed (${response.status}): ${(await response.text()).slice(0, 200)}`);

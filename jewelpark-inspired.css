@@ -45,8 +45,8 @@ body.layout-v18.jp-inspired-home .header-shell {
 }
 
 body.layout-v18.jp-inspired-home .site-header {
-  width: min(1180px, calc(100% - 48px));
-  max-width: 1180px;
+  width: min(73.75rem, calc(100% - 48px));
+  max-width: 73.75rem;
   min-height: 0;
   height: auto;
   margin: 0 auto;
@@ -72,7 +72,7 @@ body.jp-inspired-home .nav-links > a,
 body.jp-inspired-home .nav-links > details > summary {
   color: #5f6663;
   font-family: Manrope, sans-serif;
-  font-size: 11px;
+  font-size: .75rem;
   font-weight: 600;
   letter-spacing: .035em;
   text-transform: uppercase;
@@ -85,7 +85,7 @@ body.jp-inspired-home .jp-header-utility a {
 }
 
 body.jp-inspired-home .jp-header-utility a:hover { color: var(--jp-teal); }
-body.jp-inspired-home .jp-header-utility span { font-size: 18px; line-height: 1; }
+body.jp-inspired-home .jp-header-utility span { font-size: 1.125rem; line-height: 1; }
 
 body.layout-v18.jp-inspired-home .brand {
   grid-column: 2;
@@ -120,8 +120,8 @@ body.jp-inspired-home .header-actions :is(button, a) {
   box-shadow: none;
 }
 
-body.jp-inspired-home .header-actions .buyer-button::before { content: "♙"; margin-right: 7px; font-size: 16px; }
-body.jp-inspired-home .header-actions .quote-button::before { content: "◇"; margin-right: 7px; font-size: 14px; }
+body.jp-inspired-home .header-actions .buyer-button::before { content: "♙"; margin-right: 7px; font-size: 1rem; }
+body.jp-inspired-home .header-actions .quote-button::before { content: "◇"; margin-right: 7px; font-size: .875rem; }
 body.jp-inspired-home .header-actions :is(button, a):hover { color: var(--jp-teal); }
 
 body.layout-v18.jp-inspired-home .nav-links {
@@ -168,7 +168,7 @@ body.jp-inspired-home .jp-mega-grid {
   top: 100%;
   left: 50%;
   z-index: 90;
-  width: min(1040px, calc(100vw - 48px));
+  width: min(65rem, calc(100vw - 48px));
   padding: 30px 38px 34px;
   display: none;
   grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -184,8 +184,8 @@ body.jp-inspired-home .nav-products[open] .jp-mega-grid,
 body.jp-inspired-home .nav-products:hover .jp-mega-grid,
 body.jp-inspired-home .nav-products:focus-within .jp-mega-grid { display: grid; }
 body.jp-inspired-home .jp-mega-grid > div { display: grid; align-content: start; gap: 9px; }
-body.jp-inspired-home .jp-mega-grid strong { margin-bottom: 3px; color: #242a28; font-size: 12px; }
-body.jp-inspired-home .jp-mega-grid a { padding: 0; color: #707673; font-size: 11px; font-weight: 500; text-transform: none; }
+body.jp-inspired-home .jp-mega-grid strong { margin-bottom: 3px; color: #242a28; font-size: .75rem; }
+body.jp-inspired-home .jp-mega-grid a { padding: 0; color: #707673; font-size: .75rem; font-weight: 500; text-transform: none; }
 body.jp-inspired-home .jp-mega-grid a::after { display: none; }
 body.jp-inspired-home .jp-mega-grid a:hover { color: var(--jp-teal); }
 
@@ -214,7 +214,7 @@ body.jp-inspired-home .nav-submenu:focus-within .jp-subnav { display: flex; }
 body.jp-inspired-home .jp-subnav a {
   padding: 11px 13px;
   color: #5f6663;
-  font-size: 11px;
+  font-size: .75rem;
   font-weight: 600;
   line-height: 1.35;
   text-transform: none;
@@ -257,8 +257,8 @@ body.jp-inspired-home .nav-links > details > summary { position: relative; }
 /* Editorial three-panel hero */
 body.jp-inspired-home .jp-hero {
   position: relative;
-  width: min(1168px, calc(100% - 48px));
-  max-width: 1168px;
+  width: min(73rem, calc(100% - 48px));
+  max-width: 73rem;
   min-height: 0;
   height: clamp(440px, 36vw, 540px);
   margin: 32px auto 48px;
@@ -326,10 +326,10 @@ body.jp-inspired-home .jp-hero-mark strong {
 body.jp-inspired-home .jp-hero-mark span {
   text-align: left;
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 13px;
+  font-size: .8125rem;
   line-height: .95;
 }
-body.jp-inspired-home .jp-reference-center .eyebrow { margin: 0; color: #e8c659; font-size: 10px; letter-spacing: .2em; }
+body.jp-inspired-home .jp-reference-center .eyebrow { margin: 0; color: #e8c659; font-size: .75rem; letter-spacing: .2em; }
 body.jp-inspired-home .jp-reference-center h1 {
   margin: 16px 0 13px;
   color: #fff;
@@ -340,8 +340,10 @@ body.jp-inspired-home .jp-reference-center h1 {
   letter-spacing: -.035em;
 }
 body.jp-inspired-home .jp-reference-center h1 em { color: #fff; font-style: italic; font-weight: 500; }
-body.jp-inspired-home .jp-reference-center > p:not(.eyebrow) { max-width: 390px; margin: 0; color: rgba(255,255,255,.73); font-size: 13px; line-height: 1.7; }
-body.jp-inspired-home .jp-hero-actions { margin-top: 25px; display: flex; align-items: center; justify-content: center; gap: 20px; }
+body.jp-inspired-home .jp-reference-center > p:not(.eyebrow) { max-width: 390px; margin: 0; color: rgba(255,255,255,.73); font-size: .8125rem; line-height: 1.7; }
+body.jp-inspired-home .jp-hero-actions { margin-top: 25px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 20px; }
+/* Button labels stay on one line as text grows with the screen; if both no longer fit side by side, they stack. */
+body.jp-inspired-home .jp-hero-actions > * { white-space: nowrap; }
 body.jp-inspired-home .jp-hero-actions .primary-button {
   min-height: 43px;
   padding: 0 18px;
@@ -349,16 +351,16 @@ body.jp-inspired-home .jp-hero-actions .primary-button {
   background: #f1ca55;
   border: 1px solid #f1ca55;
   border-radius: 0;
-  font-size: 10px;
+  font-size: .75rem;
   letter-spacing: .08em;
   text-transform: uppercase;
 }
-body.jp-inspired-home .jp-hero-actions .jp-text-link { margin: 0; color: #fff; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+body.jp-inspired-home .jp-hero-actions .jp-text-link { margin: 0; color: #fff; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; }
 
 /* Compact product index beneath the hero */
 body.jp-inspired-home .jp-category-nav {
-  width: min(1168px, calc(100% - 48px));
-  max-width: 1168px;
+  width: min(73rem, calc(100% - 48px));
+  max-width: 73rem;
   margin: 0 auto 40px;
   padding: 18px 4px;
   border-block: 1px solid var(--jp-line);
@@ -366,7 +368,7 @@ body.jp-inspired-home .jp-category-nav {
 }
 body.jp-inspired-home .jp-section-label span { color: var(--jp-teal); }
 body.jp-inspired-home .jp-category-links { justify-content: flex-end; gap: clamp(20px, 3vw, 44px); }
-body.jp-inspired-home .jp-category-links a { color: #575e5b; font-size: 11px; font-weight: 600; }
+body.jp-inspired-home .jp-category-links a { color: #575e5b; font-size: .75rem; font-weight: 600; }
 body.jp-inspired-home .jp-category-links a:hover { color: var(--jp-teal); }
 
 /* Reference-style product shelves */
@@ -383,7 +385,7 @@ body.jp-inspired-home .ga-catalogue {
 
 body.jp-inspired-home .ga-catalogue-heading {
   order: 0;
-  width: min(1168px, calc(100% - 48px));
+  width: min(73rem, calc(100% - 48px));
   margin: 0 auto;
   padding: 22px 0 34px;
   border: 0;
@@ -401,7 +403,7 @@ body.jp-inspired-home .ga-category-tabs {
   position: sticky;
   top: 146px;
   z-index: 24;
-  width: min(1168px, calc(100% - 48px));
+  width: min(73rem, calc(100% - 48px));
   margin: 0 auto 26px;
   padding: 10px;
   border: 1px solid var(--jp-line);
@@ -422,7 +424,7 @@ body.jp-inspired-home .catalogue-hidden-engine { order: 9; }
 
 body.layout-v18.jp-inspired-home .ga-category-row {
   position: relative;
-  width: min(1168px, calc(100% - 48px));
+  width: min(73rem, calc(100% - 48px));
   min-height: 0;
   margin: 0 auto 0;
   padding: 42px 56px 50px;
@@ -457,7 +459,7 @@ body.jp-inspired-home .ga-category-count {
   grid-column: 1;
   grid-row: 2;
   color: #8b908e;
-  font-size: 9px;
+  font-size: .75rem;
   letter-spacing: .12em;
   text-transform: uppercase;
 }
@@ -479,7 +481,7 @@ body.jp-inspired-home .ga-category-hook-content .ga-ghost-button {
   border: 0;
   color: #777d7a;
   background: transparent;
-  font-size: 10px;
+  font-size: .75rem;
   font-weight: 600;
   letter-spacing: .03em;
   text-transform: none;
@@ -526,8 +528,8 @@ body.jp-inspired-home .ga-sku-meta {
   border-top: 1px solid #f0f1f0;
   background: #fff;
 }
-body.jp-inspired-home .ga-sku-code { color: #717774; font-size: 10px; font-weight: 650; letter-spacing: .05em; }
-body.jp-inspired-home .ga-sku-meta > strong { color: #343936; font-size: 12px; font-weight: 600; line-height: 1.35; }
+body.jp-inspired-home .ga-sku-code { color: #717774; font-size: .75rem; font-weight: 650; letter-spacing: .05em; }
+body.jp-inspired-home .ga-sku-meta > strong { color: #343936; font-size: .75rem; font-weight: 600; line-height: 1.35; }
 body.jp-inspired-home .ga-spec-list,
 body.jp-inspired-home .jp-card-actions { display: none; }
 
@@ -551,7 +553,7 @@ body.jp-inspired-home .ga-carousel-button {
   box-shadow: none;
   pointer-events: auto;
   transform: translateY(-50%);
-  font-size: 28px;
+  font-size: 1.75rem;
 }
 body.jp-inspired-home .ga-carousel-previous { left: 6px; }
 body.jp-inspired-home .ga-carousel-next { right: 6px; }
@@ -562,20 +564,20 @@ body.jp-inspired-home .ga-carousel-position {
   top: 50px;
   right: 116px;
   color: #858a88;
-  font-size: 9px;
+  font-size: .75rem;
   letter-spacing: .08em;
 }
 
 /* Remaining homepage sections — lighter, calmer rhythm */
 body.jp-inspired-home :is(.jp-trade-strip, .jp-services, .jp-faq, .jp-contact, .ga-operations) {
-  width: min(1168px, calc(100% - 48px));
+  width: min(73rem, calc(100% - 48px));
   margin-inline: auto;
   border-radius: 0;
 }
 body.jp-inspired-home .jp-trade-strip { margin-top: 58px; background: #173f3d; }
 body.jp-inspired-home .jp-services { background: #fff; }
 body.jp-inspired-home .jp-service-grid article { border-radius: 0; box-shadow: none; }
-body.jp-inspired-home .jp-feature { width: min(1168px, calc(100% - 48px)); margin: 0 auto; border-radius: 0; }
+body.jp-inspired-home .jp-feature { width: min(73rem, calc(100% - 48px)); margin: 0 auto; border-radius: 0; }
 body.jp-inspired-home .jp-faq { border-top: 1px solid var(--jp-line); }
 body.jp-inspired-home .jp-contact { background: var(--jp-soft); }
 
@@ -583,7 +585,7 @@ body.jp-inspired-home .jp-contact { background: var(--jp-soft); }
    shared dark-footer theme while keeping that theme on the internal pages. */
 body.jp-inspired-home .site-footer { margin-top: 68px; color: #4c5350 !important; background: #fff !important; border-top: 1px solid var(--jp-line); }
 body.jp-inspired-home .site-footer::before { display: none !important; }
-body.jp-inspired-home .footer-cta { width: min(1168px, calc(100% - 48px)); margin: 0 auto; padding: 52px 0; color: #26302d !important; background: #fff; border-bottom: 1px solid var(--jp-line); }
+body.jp-inspired-home .footer-cta { width: min(73rem, calc(100% - 48px)); margin: 0 auto; padding: 52px 0; color: #26302d !important; background: #fff; border-bottom: 1px solid var(--jp-line); }
 body.layout-v18.jp-inspired-home .footer-cta h2 { color: #26302d !important; }
 body.layout-v18.jp-inspired-home .site-footer .footer-cta > div:first-child > p:last-child { color: #65706c !important; }
 body.layout-v18.jp-inspired-home .footer-cta .eyebrow { color: #b77c08 !important; }
@@ -594,7 +596,7 @@ body.jp-inspired-home .footer-quick-links { border-block: 1px solid var(--jp-lin
 body.jp-inspired-home .footer-quick-links :is(a,button) { color: #5d6461 !important; border-color: var(--jp-line); background: #fff; }
 body.layout-v18.jp-inspired-home .footer-quick-links strong { color: #26302d !important; }
 body.layout-v18.jp-inspired-home .footer-quick-links small { color: #68726e !important; }
-body.jp-inspired-home .footer-main { width: min(1168px, calc(100% - 48px)); margin: 0 auto; padding: 44px 0 34px; color: #59605d !important; }
+body.jp-inspired-home .footer-main { width: min(73rem, calc(100% - 48px)); margin: 0 auto; padding: 44px 0 34px; color: #59605d !important; }
 body.jp-inspired-home .footer-brand img { filter: none; }
 body.layout-v18.jp-inspired-home .footer-main :is(a,button,p) { color: #616a66 !important; }
 body.layout-v18.jp-inspired-home .footer-column > strong { color: #28322f !important; }
@@ -619,7 +621,7 @@ body.layout-v18.jp-inspired-home .footer-bottom :is(p,span) { border-top-color: 
     width: 42px;
     height: 42px;
     border: 1px solid var(--jp-line);
-    font-size: 20px;
+    font-size: 1.25rem;
   }
   body.layout-v18.jp-inspired-home .nav-links {
     position: fixed;
@@ -691,8 +693,8 @@ body.layout-v18.jp-inspired-home .footer-bottom :is(p,span) { border-top-color: 
     background: rgba(12,46,44,.94);
   }
   body.jp-inspired-home .jp-hero-mark { margin-bottom: 9px; }
-  body.jp-inspired-home .jp-hero-mark strong { font-size: 38px; }
-  body.jp-inspired-home .jp-reference-center h1 { font-size: 43px; }
+  body.jp-inspired-home .jp-hero-mark strong { font-size: 2.375rem; }
+  body.jp-inspired-home .jp-reference-center h1 { font-size: 2.6875rem; }
   body.jp-inspired-home .jp-category-nav { display: block; }
   body.jp-inspired-home .jp-section-label { margin-bottom: 14px; }
   body.jp-inspired-home .jp-category-links { justify-content: flex-start; overflow-x: auto; padding-bottom: 5px; }
@@ -810,7 +812,7 @@ body.layout-v18.catalogue-final.jp-inspired-home .ga-sku-code { color: #717774 !
 body.layout-v18.catalogue-final.jp-inspired-home .ga-sku-meta > strong {
   color: #343936 !important;
   font-family: Manrope, sans-serif !important;
-  font-size: 12px !important;
+  font-size: .75rem !important;
   font-weight: 600 !important;
 }
 body.layout-v18.catalogue-final.jp-inspired-home .ga-spec-list,
@@ -858,7 +860,7 @@ body.layout-v18.catalogue-final.jp-inspired-home .ga-carousel-button {
   pointer-events: auto !important;
   transform: translateY(-50%) !important;
   font-family: Arial, sans-serif !important;
-  font-size: 52px !important;
+  font-size: 3.25rem !important;
   font-weight: 300 !important;
   line-height: 1;
 }
@@ -927,7 +929,7 @@ body.layout-v18.catalogue-final.jp-inspired-home .ga-sku-meta {
 }
 body.layout-v18.catalogue-final.jp-inspired-home .ga-sku-code {
   color: #4c625e !important;
-  font-size: 11px !important;
+  font-size: .75rem !important;
   font-weight: 750 !important;
   letter-spacing: .15em !important;
 }
@@ -976,7 +978,7 @@ body.layout-v18.jp-inspired-home #footer.site-footer::before { display: none !im
 body.layout-v18.jp-inspired-home #footer > .footer-cta,
 body.layout-v18.jp-inspired-home #footer > .footer-main,
 body.layout-v18.jp-inspired-home #footer > .footer-bottom {
-  width: min(1168px, 100%) !important;
+  width: min(73rem, 100%) !important;
   margin-inline: auto !important;
 }
 body.layout-v18.jp-inspired-home #footer > .footer-cta {
@@ -1006,7 +1008,7 @@ body.layout-v18.jp-inspired-home #footer .footer-cta > div:first-child > p:last-
   max-width: 650px;
   margin: 16px 0 0;
   color: rgba(255,255,255,.76) !important;
-  font-size: 14px;
+  font-size: .875rem;
   line-height: 1.7;
 }
 body.layout-v18.jp-inspired-home #footer .footer-cta-actions {
@@ -1051,12 +1053,12 @@ body.layout-v18.jp-inspired-home #footer .footer-brand p {
   max-width: 440px;
   margin: 18px 0 16px;
   color: rgba(255,255,255,.76) !important;
-  font-size: 13px;
+  font-size: .8125rem;
   line-height: 1.7;
 }
 body.layout-v18.jp-inspired-home #footer .footer-location {
   color: rgba(255,255,255,.7) !important;
-  font-size: 11px;
+  font-size: .75rem;
 }
 body.layout-v18.jp-inspired-home #footer .footer-column {
   gap: 9px;
@@ -1064,11 +1066,11 @@ body.layout-v18.jp-inspired-home #footer .footer-column {
 body.layout-v18.jp-inspired-home #footer .footer-column > strong {
   margin-bottom: 7px;
   color: #f4d16b !important;
-  font-size: 11px;
+  font-size: .75rem;
 }
 body.layout-v18.jp-inspired-home #footer .footer-column :is(a,button) {
   color: rgba(255,255,255,.82) !important;
-  font-size: 12px;
+  font-size: .75rem;
   line-height: 1.55;
 }
 body.layout-v18.jp-inspired-home #footer .footer-column :is(a,button):hover,
@@ -1087,7 +1089,7 @@ body.layout-v18.jp-inspired-home #footer > .footer-bottom {
 body.layout-v18.jp-inspired-home #footer .footer-bottom,
 body.layout-v18.jp-inspired-home #footer .footer-bottom :is(p,a) {
   color: rgba(255,255,255,.62) !important;
-  font-size: 11px;
+  font-size: .75rem;
 }
 body.layout-v18.jp-inspired-home #footer .footer-bottom nav {
   display: flex;

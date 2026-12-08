@@ -23,10 +23,12 @@ export const COLUMNS = [
   'sku', 'name', 'category', 'stone', 'theme', 'short_description', 'description', 'design_notes', 'tags',
   'image_url', 'full_image_url', 'extra_image_urls', 'image_alt', 'image_position',
   'metal', 'finish', 'origin', 'quality', 'diamond_weight', 'reference_size', 'moq', 'moq_unit', 'lead_time',
-  'metal_weight_g', 'diamond_ct', 'colorstone_ct', 'name_zh', 'short_description_zh', 'description_zh', 'has_3d'
+  'metal_weight_g', 'diamond_ct', 'colorstone_ct', 'name_zh', 'short_description_zh', 'description_zh', 'has_3d', 'setting'
 ].join(',');
-// Databases set up before has_3d was added: the catalogue still loads (without 3D views) until the column exists.
-export const COLUMNS_WITHOUT_3D = COLUMNS.replace(',has_3d', '');
+// Columns added after the first schema.sql. A database set up before them still loads its catalogue (without 3D views
+// and settings) until schema.sql is run again.
+export const OPTIONAL_COLUMNS = ['has_3d', 'setting'];
+export const COLUMNS_WITHOUT_OPTIONAL = COLUMNS.split(',').filter((column) => !OPTIONAL_COLUMNS.includes(column)).join(',');
 
 /** iJewel3D Drive folder for 3D views (IJEWEL_FOLDER_ID): its ID, or its address (…/drive/folders/<ID>). Else ''. */
 export function ijewelFolder(value) {
@@ -82,6 +84,8 @@ export function toProduct(row) {
     views: (Array.isArray(row.extra_image_urls) ? row.extra_image_urls : []).map(photo).filter(Boolean),
     // Ticked when the design's 3D model is in GoldAge's iJewel folder, tagged with its SKU.
     has3d: row.has_3d === true,
+    // Diamond setting, e.g. Halo, Pavé, Claw, Tennis line (product details, shortlist comparison, shared catalogue).
+    setting: text(row.setting),
     specificationStatus: '',
     // Indicative pricing needs the metal weight; without it the site shows "Request a quotation".
     pricingSpec: weight ? { weight, diamondCt: amount(row.diamond_ct), colorstoneCt: amount(row.colorstone_ct) } : null

@@ -1,0 +1,266 @@
+/*
+
+    ____   ___   _      ____      _      ____  _____
+   / ___| / _ \ | |    |  _ \    / \    / ___|| ____|
+  | |  _ | | | || |    | | | |  / _ \  | |  _ |  _|
+  | |_| || |_| || |___ | |_| | / ___ \ | |_| || |___
+   \____| \___/ |_____||____/ /_/   \_\ \____||_____|
+                            /\
+                            \/
+  Goldage Jewellery Limited
+  Hong Kong fine jewellery, made for trade
+
+  Developer: Prinseyy
+
+*/
+
+/* Shared catalogue (shared-catalogue.js): index.html?catalogue=… shows only the chosen designs.
+   Sizes are in rem, so they follow the screen-based text size (styles.css, "Text grows with the screen"). */
+
+/* While a shared catalogue is open, the homepage sections and the floating buyer dock are hidden
+   (the header keeps search, language and the RFQ basket). The class is set before the page is drawn.
+   The id keeps this rule ahead of the homepage's own display rules, on screen and in print. */
+html.ga-share-mode main > :not(#shared-catalogue),
+html.ga-share-mode .ga-dock { display: none !important; }
+/* The "Top" button sits above the quote bar, which stays at the bottom of the screen
+   (--ga-share-bar-h is the bar's height, set by shared-catalogue.js). */
+html.ga-share-mode .ux-back-to-top { bottom: calc(1rem + var(--ga-share-bar-h, 4.5rem) + .75rem); }
+
+.ga-share {
+  width: min(73rem, 100% - 48px);
+  margin: 0 auto;
+  padding: 2.75rem 0 3.5rem;
+  color: var(--ga-ink, #173f3c);
+}
+.ga-share-brand,
+.ga-share-print-note { display: none; }
+
+/* ---------------------------------------------------------------- heading and tools */
+.ga-share-head {
+  display: grid;
+  gap: 1.5rem;
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--ga-hairline);
+}
+.ga-share-intro { min-width: 0; }
+.ga-share-eyebrow { margin: 0 0 .6rem; color: var(--ga-gold-700); font: 800 .75rem/1.5 var(--body); letter-spacing: .14em; text-transform: uppercase; }
+.ga-share-for b { color: var(--ga-teal-900); letter-spacing: .06em; }
+.ga-share h1 { margin: 0; color: var(--ga-teal-900); font: 600 clamp(2.25rem, 1.7rem + 2vw, 3.5rem)/1.05 var(--display); letter-spacing: -.01em; overflow-wrap: anywhere; }
+.ga-share-meta { margin: .75rem 0 0; color: var(--ga-muted); font: 500 .9375rem/1.5 var(--body); }
+.ga-share-meta b { color: var(--ga-teal-900); }
+.ga-share-note { margin: .6rem 0 0; color: var(--ga-gold-700); font: 600 .875rem/1.5 var(--body); }
+
+.ga-share-tools { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem 1.5rem; }
+.ga-share-control { display: grid; gap: .4rem; }
+.ga-share-control-label { color: var(--ga-muted); font: 800 .75rem/1 var(--body); letter-spacing: .12em; text-transform: uppercase; }
+.ga-share-tools .currency-toggle button { min-width: 0; padding: 0 .9rem; }
+.ga-share-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-left: auto; }
+.ga-share-tools .secondary-button { width: auto; min-height: 2.75rem; padding: 0 1.1rem; font-size: .8125rem; }
+.ga-share-status { flex-basis: 100%; color: var(--ga-teal-900); font: 600 .8125rem/1.4 var(--body); text-align: right; overflow-wrap: anywhere; }
+
+/* ---------------------------------------------------------------- groups (by theme or category) and the jump-to index */
+.ga-share-index { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: 0 0 1.75rem; }
+.ga-share-index-label { margin-right: .25rem; color: var(--ga-muted); font: 800 .75rem/1 var(--body); letter-spacing: .12em; text-transform: uppercase; }
+.ga-share-index button {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .4rem;
+  padding: .45rem .8rem;
+  border: 1px solid var(--ga-hairline-strong, rgba(7, 63, 62, .28));
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ga-teal-900);
+  font: 700 .8125rem/1.1 var(--body);
+  cursor: pointer;
+}
+.ga-share-index button:hover { border-color: var(--ga-teal-900); background: var(--ga-paper); }
+.ga-share-index button b { color: var(--ga-muted); font-size: .75rem; }
+.ga-share-group { margin-top: 2.75rem; scroll-margin-top: 10rem; }
+.ga-share-index + .ga-share-group { margin-top: 0; }
+.ga-share-group-title {
+  display: flex;
+  align-items: baseline;
+  gap: .75rem;
+  margin: 0 0 1.25rem;
+  padding-bottom: .7rem;
+  border-bottom: 1px solid var(--ga-hairline);
+  color: var(--ga-teal-900);
+  font: 600 clamp(1.75rem, 1.4rem + 1vw, 2.375rem)/1.1 var(--display);
+}
+.ga-share-group-title b { color: var(--ga-gold-700); font: 800 .8125rem/1 var(--body); letter-spacing: .08em; }
+
+/* homepage: link to the full catalogue (index.html, next to the design count) */
+.ga-full-catalogue-link { display: inline-block; margin-top: .6rem; color: var(--ga-teal-900); font: 800 .8125rem/1.3 var(--body); letter-spacing: .04em; text-decoration: underline; text-underline-offset: .2em; }
+.ga-full-catalogue-link:hover { color: var(--ga-gold-700); }
+.ga-share-status:empty { display: none; }
+
+.ga-share-link {
+  padding: .5rem .25rem;
+  border: 0;
+  background: none;
+  color: var(--ga-teal-900);
+  font: 800 .8125rem/1.2 var(--body);
+  letter-spacing: .03em;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  cursor: pointer;
+}
+.ga-share-link:hover { color: var(--ga-gold-700); }
+.ga-share-link[hidden] { display: none; }
+
+/* ---------------------------------------------------------------- cards: grid */
+.ga-share-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr));
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ga-share-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--ga-hairline);
+  background: #fff;
+  transition: box-shadow .2s ease, border-color .2s ease;
+}
+.ga-share-card:hover { box-shadow: var(--ga-shadow); }
+.ga-share-card.is-picked { border-color: var(--ga-teal-900); box-shadow: 0 0 0 1px var(--ga-teal-900); }
+.ga-share-photo { display: block; width: 100%; padding: 0; border: 0; background: var(--ga-stone); cursor: zoom-in; }
+.ga-share-photo img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.ga-share-body { display: flex; flex: 1; flex-direction: column; gap: .5rem; padding: 1rem 1.1rem 1.1rem; }
+.ga-share-top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.ga-share-sku { color: var(--ga-muted); font: 800 .75rem/1.2 var(--body); letter-spacing: .12em; }
+.ga-share-pick {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .35rem .65rem;
+  border: 1px solid var(--ga-hairline-strong, rgba(7, 63, 62, .28));
+  border-radius: 999px;
+  color: var(--ga-teal-900);
+  font: 800 .75rem/1 var(--body);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  user-select: none;
+}
+.ga-share-pick input { width: 1rem; height: 1rem; margin: 0; accent-color: var(--ga-teal-900); }
+.ga-share-card.is-picked .ga-share-pick { border-color: var(--ga-teal-900); background: var(--ga-teal-900); color: #fff; }
+.ga-share-card.is-picked .ga-share-pick input { accent-color: #fff; }
+.ga-share-pick:focus-within { outline: 2px solid var(--ga-teal-900); outline-offset: 2px; }
+.ga-share-name { margin: 0; color: var(--ga-teal-900); font: 600 1.375rem/1.15 var(--display); }
+.ga-share-kind { margin: 0; color: var(--ga-muted); font: 500 .8125rem/1.45 var(--body); }
+.ga-share-price { display: flex; flex-direction: column; align-items: flex-start; gap: .2rem; margin: .25rem 0 0; padding: .55rem .7rem; background: var(--ga-paper); }
+.ga-share-price small { color: var(--ga-gold-700); font: 800 .75rem/1.2 var(--body); letter-spacing: .08em; text-transform: uppercase; }
+.ga-share-price strong { color: var(--ga-teal-900); font: 800 1.0625rem/1.2 var(--body); white-space: nowrap; }
+.ga-share-price.is-quote strong { font-size: .9375rem; white-space: normal; }
+.ga-share-spec { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem .9rem; margin: .25rem 0 0; }
+.ga-share-spec div { min-width: 0; }
+.ga-share-spec dt { color: var(--ga-muted); font: 700 .75rem/1.3 var(--body); letter-spacing: .06em; text-transform: uppercase; }
+.ga-share-spec dd { margin: .1rem 0 0; color: var(--ga-ink); font: 600 .875rem/1.35 var(--body); overflow-wrap: anywhere; }
+.ga-share-more { align-self: flex-start; margin-top: auto; padding-top: .6rem; }
+
+/* ---------------------------------------------------------------- cards: lookbook (larger photos at their own shape, fewer words) */
+.ga-share-list[data-layout="lookbook"] .ga-share-grid { display: block; columns: 3 19rem; column-gap: 1.75rem; }
+.ga-share-list[data-layout="lookbook"] .ga-share-grid .ga-share-card { margin-bottom: 1.75rem; break-inside: avoid; }
+.ga-share-list[data-layout="lookbook"] .ga-share-grid .ga-share-photo img { aspect-ratio: auto; object-fit: contain; }
+.ga-share-list[data-layout="lookbook"] .ga-share-grid .ga-share-kind,
+.ga-share-list[data-layout="lookbook"] .ga-share-grid .ga-share-spec { display: none; }
+
+/* ---------------------------------------------------------------- quote bar */
+.ga-share-bar {
+  position: sticky;
+  bottom: 1rem;
+  z-index: 6;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem 1.25rem;
+  margin-top: 2rem;
+  padding: .85rem 1rem .85rem 1.35rem;
+  border: 1px solid var(--ga-hairline);
+  background: #fff;
+  box-shadow: var(--ga-shadow);
+}
+.ga-share-bar-text { margin: 0; color: var(--ga-ink); font: 600 .9375rem/1.4 var(--body); }
+.ga-share-bar-text b { color: var(--ga-teal-900); font-size: 1.125rem; }
+.ga-share-bar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.ga-share-bar .primary-button { width: auto; min-height: 2.9rem; padding: 0 1.4rem; }
+.ga-share-empty { margin: 0; padding: 2rem 0; color: var(--ga-muted); font: 500 1rem/1.6 var(--body); }
+.ga-share-browse { margin: 1.5rem 0 0; text-align: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ga-share-card { transition: none; }
+}
+
+/* ---------------------------------------------------------------- phones (sizes match mobile.css: small labels 13.5px) */
+@media (max-width: 760px) {
+  .ga-share { width: calc(100% - 32px); padding: 1.5rem 0 2.5rem; }
+  .ga-share-head { gap: 1rem; margin-bottom: 1.1rem; padding-bottom: 1.1rem; }
+  .ga-share-eyebrow, .ga-share-sku, .ga-share-pick, .ga-share-price small, .ga-share-spec dt { font-size: .84375rem; }
+  .ga-share-meta, .ga-share-kind { font-size: .9375rem; }
+  .ga-share-tools { justify-content: flex-start; width: 100%; gap: .8rem; }
+  .ga-share-control-label, .ga-share-index-label { font-size: .84375rem; }
+  .ga-share-actions { width: 100%; margin-left: 0; }
+  .ga-share-tools .secondary-button { flex: 1 1 100%; width: 100%; }
+  .ga-share-index { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px 1.25rem; padding: 0 16px .25rem; scrollbar-width: none; }
+  .ga-share-index button { flex: 0 0 auto; font-size: .875rem; }
+  .ga-share-index button b, .ga-share-group-title b { font-size: .84375rem; }
+  .ga-share-group { margin-top: 2rem; scroll-margin-top: 5.5rem; }
+  .ga-share-group-title { font-size: 1.625rem; margin-bottom: .9rem; }
+  .ga-share-status { text-align: left; }
+  .ga-share-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+  .ga-share-body { gap: .4rem; padding: .7rem .7rem .8rem; }
+  .ga-share-top { flex-wrap: wrap; }
+  .ga-share-name { font-size: 1.1875rem; }
+  .ga-share-price { padding: .45rem .55rem; }
+  .ga-share-price small { letter-spacing: .05em; white-space: nowrap; }
+  .ga-share-karat { display: none; }   /* "Indicative" alone fits one line; the heading says the prices are at 18K */
+  .ga-share-price strong { font-size: 1rem; }
+  .ga-share-spec { grid-template-columns: 1fr; }
+  .ga-share-spec dd { font-size: .9375rem; }
+  .ga-share-link { font-size: .90625rem; }
+  .ga-share-list[data-layout="lookbook"] .ga-share-grid { columns: 2; column-gap: .75rem; }
+  .ga-share-list[data-layout="lookbook"] .ga-share-grid .ga-share-card { margin-bottom: .75rem; }
+  html.ga-share-mode .ux-back-to-top { bottom: calc(.5rem + var(--ga-share-bar-h, 4.5rem) + .5rem); }
+  .ga-share-bar { bottom: .5rem; gap: .5rem; margin-top: 1.25rem; padding: .6rem; }
+  .ga-share-bar:not(.has-picks) .ga-share-bar-text { display: none; }   /* the hint sentence; "N picked" still shows */
+  .ga-share-bar-text { font-size: .9375rem; }
+  .ga-share-bar-actions { display: contents; }   /* "N picked" and "Clear picks" share a line, the button goes below */
+  .ga-share-bar [data-share-clear] { margin-left: auto; }
+  .ga-share-bar .primary-button { width: 100%; min-height: 2.875rem; padding: .55rem .9rem; line-height: 1.25; letter-spacing: .05em; }
+}
+
+/* ---------------------------------------------------------------- print / save as PDF: just the catalogue */
+@media print {
+  @page { margin: 12mm; }
+  html.ga-share-mode body > :not(main) { display: none !important; }
+  html.ga-share-mode body { background: #fff !important; }
+  html.ga-share-mode main { margin: 0 !important; padding: 0 !important; }
+  .ga-share { width: 100% !important; padding: 0 !important; }
+  .ga-share-brand { display: block; margin: 0 0 4mm; color: var(--ga-gold-700); font: 800 8.5pt/1.2 var(--body); letter-spacing: .14em; text-transform: uppercase; }
+  .ga-share-tools, .ga-share-bar, .ga-share-pick, .ga-share-more, .ga-share-browse, .ga-share-index { display: none !important; }
+  .ga-share-group { margin-top: 7mm; }
+  .ga-share-group-title { font-size: 17pt; margin-bottom: 4mm; padding-bottom: 2mm; break-after: avoid; }
+  html.ga-share-mode #shared-catalogue .ga-share-photo { display: block !important; background: #fff; }   /* the site hides buttons in print; the photos sit in buttons */
+  .ga-share-head { margin-bottom: 6mm; padding-bottom: 4mm; }
+  .ga-share h1 { font-size: 26pt; }
+  .ga-share-meta { font-size: 9.5pt; }
+  .ga-share-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 5mm !important; }
+  .ga-share-list[data-layout="lookbook"] .ga-share-grid { display: grid !important; grid-template-columns: repeat(2, 1fr) !important; columns: auto; }
+  .ga-share-list[data-layout="lookbook"] .ga-share-grid .ga-share-card { margin: 0; }
+  .ga-share-card { border-color: #cfcfcf !important; box-shadow: none !important; break-inside: avoid; }
+  .ga-share-photo img { object-fit: contain; }
+  .ga-share-body { padding: 3mm 3.5mm 3.5mm; }
+  .ga-share-name { font-size: 13pt; }
+  .ga-share-karat { display: inline; }   /* A4 counts as a phone width; the printed cards have room for " · 18K" */
+  .ga-share-sku, .ga-share-price small, .ga-share-spec dt { font-size: 7pt; }
+  .ga-share-kind, .ga-share-spec dd { font-size: 8.5pt; }
+  .ga-share-price { background: #f6f3ea !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .ga-share-price strong { font-size: 10pt; }
+  .ga-share-print-note { display: flex; justify-content: space-between; gap: 6mm; margin: 6mm 0 0; color: #555; font: 500 8pt/1.4 var(--body); }
+}

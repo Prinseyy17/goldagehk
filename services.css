@@ -17,7 +17,7 @@
 /* Trade services page — page intro plus layout fixes for sections moved from the homepage. */
 
 body.services-page .svc-hero {
-  width: min(1168px, calc(100% - 48px));
+  width: min(73rem, calc(100% - 48px));
   margin: clamp(26px, 4vw, 52px) auto clamp(20px, 3vw, 36px);
   padding: clamp(40px, 6vw, 84px) clamp(24px, 5vw, 64px);
   display: grid;
@@ -60,13 +60,13 @@ body.services-page .svc-jump a {
   padding: 13px 2px;
   border-bottom: 1px solid rgba(8, 124, 123, .18);
   color: #214c4b;
-  font: 700 11px/1.2 Manrope, sans-serif;
+  font: 700 .75rem/1.2 Manrope, sans-serif;
   letter-spacing: .08em;
   text-decoration: none;
   text-transform: uppercase;
   transition: color .18s ease, padding .18s ease;
 }
-body.services-page .svc-jump a::after { content: "↓"; color: #087c7b; font-size: 13px; }
+body.services-page .svc-jump a::after { content: "↓"; color: #087c7b; font-size: .8125rem; }
 body.services-page .svc-jump a:hover { padding-left: 8px; color: #087c7b; }
 
 /* The homepage rule pads this section with a viewport-based edge while also capping its width,

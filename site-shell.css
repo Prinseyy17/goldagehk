@@ -40,7 +40,7 @@ body.layout-v18 [id] { scroll-margin-top: 0 !important; }
   border-radius: 4px;
   color: #5f6f6c;
   background: #fff;
-  font: 600 10px/1 Manrope, sans-serif;
+  font: 600 .75rem/1 Manrope, sans-serif;
 }
 
 body.layout-v18 .header-actions .buyer-button:not([hidden]) {
@@ -66,7 +66,7 @@ body.jp-inspired-home .header-actions .header-search-button { display: none; }
     border-radius: 0;
     color: #213b39;
     background: #fff;
-    font-size: 21px;
+    font-size: 1.3125rem;
     line-height: 1;
     cursor: pointer;
   }
